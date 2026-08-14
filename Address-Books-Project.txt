@@ -1,0 +1,390 @@
+import random
+import time
+import json
+import datetime
+
+Mark_s_address_book = {
+    "3381018728": {
+        "Contact Name": "Me",
+        "Status": "ONLINE",
+        "Profile Description": "Friends, Sport and Chemistry",
+        "Personal Relationship": "Myself"
+    },
+    "3209211669": {
+        "Contact Name": "Essy",
+        "Status": "OFFLINE",
+        "Profile Description": "Cats",
+        "Personal Relationship": "Friend"
+    },
+    "3382229011": {
+        "Contact Name": "Max",
+        "Status": "OFFLINE",
+        "Profile Description": "",
+        "Personal Relationship": "Friend"
+    },
+    "3095918273": {
+        "Contact Name": "Ava",
+        "Status": "ONLINE",
+        "Profile Description": "I like flowers!",
+        "Personal Relationship": "Friend"
+    },
+    "3312018385": {
+        "Contact Name": "Mommy",
+        "Status": "OFFLINE",
+        "Profile Description": "Hey! I am using WhatsApp",
+        "Personal Relationship": "Parent"
+    },
+    "3528018371": {
+        "Contact Name": "Daddy",
+        "Status": "OFFLINE",
+        "Profile Description": "Busy",
+        "Personal Relationship": "Parent"
+    },
+    "3391720811": {
+        "Contact Name": "Anne",
+        "Status": "ONLINE",
+        "Profile Description": "Friends",
+        "Personal Relationship": "Friend"
+    },
+    "3388881022": {
+        "Contact Name": "Andrew",
+        "Status": "OFFLINE",
+        "Profile Description": "",
+        "Personal Relationship": " Best Friend"
+    },
+    "3383217263": {
+        "Contact Name": "Alex",
+        "Status": "ONLINE",
+        "Profile Description": "I love my friends as much as I love programming!",
+        "Personal Relationship": "Friend"
+    }
+}
+
+Tom_s_address_book = {
+    "3381018728": {
+        "Contact Name": "Giulia",
+        "Status": "ONLINE",
+        "Profile Description": "Friends, Sport and Love",
+        "Personal Relationship": "Friend"
+    },
+    "3338982411": {
+        "Contact Name": "Me",
+        "Status": "ONLINE",
+        "Profile Description": "",
+        "Personal Relationship": "Myself"
+    },
+    "3802910319": {
+        "Contact Name": "Daniel",
+        "Status": "OFFLINE",
+        "Profile Description": "67",
+        "Personal Relationship": "Friend"
+    },
+    "3309191445": {
+        "Contact Name": "Vikram",
+        "Status": "ONLINE",
+        "Profile Description": "While True: program",
+        "Personal Relationship": "Best Friend"
+    },
+    "3309788178": {
+        "Contact Name": "Paul",
+        "Status": "OFFLINE",
+        "Profile Description": "",
+        "Personal Relationship": "Friend"
+    },
+    "3311541191": {
+        "Contact Name": "Amy",
+        "Status": "ONLINE",
+        "Profile Description": "I like 3D stuff",
+        "Personal Relationship": "Friend"
+    },
+    "3482835381": {
+        "Contact Name": "Mark",
+        "Status": "ONLINE",
+        "Profile Description": "I.T.F.",
+        "Personal Relationship": "Friend"
+    },
+    "3371492814": {
+        "Contact Name": "Jack",
+        "Status": "ONLINE",
+        "Profile Description": "",
+        "Personal Relationship": "Friend"
+    },
+    "3358881111": {
+        "Contact Name": "Adam",
+        "Status": "ONLINE",
+        "Profile Description": "",
+        "Personal Relationship": "Friend"
+    },
+    "3385991076": {
+        "Contact Name": "Sophie",
+        "Status": "OFFLINE",
+        "Profile Description": "I love animals!!!",
+        "Personal Relationship": "Friend"
+    }
+}
+
+def choose_random_contact(address_book):
+    contacts_list = [data['Contact Name'] for number, data in address_book.items()]
+    start_contact_selection = time.perf_counter()
+    chosen_contact = random.choice(contacts_list)
+    cpu_time_for_selection = time.perf_counter()
+    end_contact_selection_in_list = time.perf_counter()
+    duration_selection_in_list = end_contact_selection_in_list - start_contact_selection # Initial time - final time for selection in list
+    print(f"Time spent on contact selection (CPU): {cpu_time_for_selection} seconds")
+    print(f"Info passed to contact: {chosen_contact}")
+def search_contacts_by_letter(address_book):
+    letter_prompt = input("Enter the starting letter of the contacts you want to find: ").strip().capitalize()
+    start_search_by_letter = time.perf_counter()
+    contacts_found_by_letter = False
+    print("\n")
+    for number, data in address_book.items():
+        if data['Contact Name'].startswith(letter_prompt):
+            print(f"Number: {number} | Name: {data['Contact Name']}")
+            contacts_found_by_letter = True
+    end_search_by_letter = time.perf_counter()
+    search_duration_by_letter = end_search_by_letter - start_search_by_letter
+    print(f"\nSearch completed in = {search_duration_by_letter} seconds")
+    if contacts_found_by_letter == False:
+        print("\nWe couldn't find any contact starting with the letter you typed\n")
+
+def search_contacts_by_relationship(address_book):
+    relationship_prompt = input("What kind of relationship are you looking for? ").strip().capitalize()
+    if relationship_prompt == "Friends":
+        relationship_prompt = "Friend"
+    elif relationship_prompt == "Best friends":
+        relationship_prompt = "Best Friend"
+    elif relationship_prompt == "Parents":
+        relationship_prompt = "Parent"
+    
+    start_time = time.perf_counter()
+    relationship_found = False
+    for number, data in address_book.items():
+        if data['Personal Relationship'] == relationship_prompt:
+            print(f"\nContact Name: {data['Contact Name']}")
+            print(f"Personal Relationship: {data['Personal Relationship']}\n")
+            relationship_found = True
+            
+    end_time = time.perf_counter()
+    duration = end_time - start_time
+    print(f"Search completed in: {duration} seconds / milliseconds")
+    if relationship_found == False:
+        print("\nWe couldn't find any contact with that type of relationship\n")
+
+def search_contacts_by_status(address_book):
+    status_prompt = input("\nWhat status do you want to filter contacts by (ONLINE / OFFLINE)? ").strip().upper()
+    status_found = False
+    for number, data in address_book.items():
+        if data['Status'] == status_prompt:
+            print(f"\nContact Name: {data['Contact Name']}")
+            print(f"Status of the contact: {data['Status']}\n")
+            status_found = True
+            
+    if status_found == False:
+        print("\nNo contact found, please add them to the address book first\n")
+
+def edit_profile_description(address_book):
+    contact_prompt = input("Enter the name of the contact whose description you want to change: ").strip().capitalize()
+    new_description_prompt = input("Enter the new profile description: ").strip().capitalize()
+    contact_to_change_found = False
+    for number, data in address_book.items():
+        if data['Contact Name'] == contact_prompt:
+            data['Profile Description'] = new_description_prompt
+            print("\nProfile description updated successfully!\n")
+            contact_to_change_found = True
+            
+    if contact_to_change_found == False:
+        print("\nContact not found, please add them to the address book first\n")
+
+def edit_status(address_book):
+    contact_prompt = input("\nEnter the name of the contact whose status you want to change: ").strip().capitalize()
+    new_status_prompt = input("Enter the current status of the contact now: ").strip().upper()
+    try:
+        contact_to_change_status_found = False
+        for number, data in address_book.items():
+            if data['Contact Name'] == contact_prompt:
+                data['Status'] = new_status_prompt
+                print("\nStatus updated successfully!\n")
+                contact_to_change_status_found = True
+                
+        if contact_to_change_status_found == False:
+            print("\nContact not found, please add them to the address book first\n")
+    except Exception as error:
+        print(f"\nUnable to proceed due to this error: {error}\n")
+
+def add_contact(address_book):
+    phone_prompt = int(input("Enter the phone number: "))
+    name_prompt = input("Contact Name: ").strip().capitalize()
+    status_prompt = input("Current Status: ").strip().upper()
+    description_prompt = input("Profile Description: ").strip().capitalize()
+    relationship_prompt = input("What kind of relationship do you have with this person? ").strip().capitalize()
+    
+    address_book[phone_prompt] = {
+        "Contact Name": name_prompt,
+        "Status": status_prompt,
+        "Profile Description": description_prompt,
+        "Personal Relationship": relationship_prompt
+    }
+    print(f"\nContact added on date: {datetime.date.today()}")
+    print("Contact added successfully!\n")
+
+def delete_contact(address_book):
+    contact_prompt = input("\nWhat is the name of the contact you want to delete? ").strip().capitalize()
+    try:
+        contact_to_delete_found = False
+        for number, data in list(address_book.items()):
+            if data['Contact Name'] == contact_prompt:
+                del address_book[number]
+                print("\nContact deleted successfully!\n")
+                contact_to_delete_found = True
+                
+        if contact_to_delete_found == False:
+            print("\nThere is no contact with that name\n")
+    except Exception as error:
+        print(f"\nError: {error}\n")
+
+def search_specific_contact(address_book):
+    contact_choice = input("\nWhich contact are you looking for? ").strip().capitalize()
+    personal_choice = input("Do you want to know all their info? ").strip()
+    try:
+        found = False
+        for number, data in address_book.items():
+            if data['Contact Name'] == contact_choice:
+                if personal_choice in ["yes", "Yes", "y", "Y", "yeah", "sure", "of course", "ok", "okay"]:
+                    print(f"\nPhone number: {number}")
+                    print(f"\nEXTRA INFORMATION: ")
+                    print(f"Current status of the contact: {data['Status']}")
+                    print(f"Profile description of the contact: {data['Profile Description']}")
+                    print(f"Personal relationship with the contact: {data['Personal Relationship']}\n")
+                    found = True
+                elif personal_choice in ["no", "No", "n", "N", "nope", "not really", "nah", "maybe not"]:
+                    print(f"\nPhone number of the contact: {contact_choice}")
+                    found = True
+                    
+        if found == False:
+                          print(f"There is no contact found with that name.")
+    except Exception as error:
+        print(f"\nAn error occurred with this problem: {error}")
+
+def show_all_contacts(address_book):
+    try:
+        for contact in address_book:
+            print(f"\n{address_book[contact]['Contact Name']}")
+    except KeyError:
+        print("\nAddress book not found. It might be a group and not a single contact.")
+
+def select_address_book(action):
+    print(f"\n[1] - Mark's address book")
+    print(f"[2] - Tom's address book")
+    address_book_choice = int(input(f"\nIn which address book do you want to {action}? "))
+    if address_book_choice == 1:
+        return Mark_s_address_book
+    elif address_book_choice == 2:
+        return Tom_s_address_book
+
+def save_address_book():
+    print("[1] - Mark's address book")
+    print("[2] - Tom's address book")
+    choice = int(input("\nWhich address book do you want to save to a file? "))
+    if choice == 1:
+        try:
+            with open("mark_address_book.json", "w", encoding="utf-8") as file:
+                json.dump(Mark_s_address_book, file, indent=4)
+            print("\nMark's address book saved successfully!\n")
+        except PermissionError:
+            print("\nError: You do not have permission to write to this folder.")
+        except Exception as error:
+            print(f"\nAn error occurred: {error}")
+    elif choice == 2:
+        try:
+            with open("Tom_s_address_book.json", "w", encoding="utf-8") as file:
+                json.dump(Tom_s_address_book, file, indent=4)
+            print("\nMark's address book saved successfully!\n")
+        except PermissionError:
+            print("\nError: You do not have permission to write to this folder.")
+        except Exception as error:
+            print(f"\nAn error occurred: {error}")
+
+def load_address_book():
+    print("[1] - mark's address book")
+    print("[2] - tom's address book")
+    load_choice = int(input("\nWhich current file do you want to load? "))
+    if load_choice == 1:
+        try:
+            with open("mark_address_book.json", "r", encoding="utf-8") as file:
+                Mark_s_address_book_dict = json.load(file)
+            print(Mark_s_address_book_dict)
+        except FileNotFoundError:
+            print("\nNon-existent file")
+            print()
+        except Exception as error:
+            print(f"\nAn error occurred: {error}")
+    if load_choice == 2:
+        try:
+            with open("Tom_s_address_book.json", "r", encoding="utf-8") as file:
+                tom_s_address_book_dict = json.load(file)
+            print(tom_s_address_book_dict)
+        except FileNotFoundError:
+            print("\nNon-existent file")
+            print()
+        except Exception as error:
+            print(f"\nAn error occurred: {error}")
+
+while True:
+    print("\n========= MAIN MENU =========")
+    print("[1] - Add Contact")
+    print("[2] - Search Contact")
+    print("[3] - Show All Contacts")
+    print("[4] - Save to File")
+    print("[5] - Load File")
+    print("[6] - Delete a Contact")
+    print("[7] - Edit a Contact's Status")
+    print("[8] - Edit a Contact's Profile Description")
+    print("[9] - Search Contacts by Status")
+    print("[10] - Search Contacts by Relationship")
+    print("[11] - Search Contacts by Letter")
+    print("[12] - Pick a Random Contact (CPU)")
+    print("[13] - Exit")
+    try:
+        choice = int(input("\nChoose an option: "))
+        if choice == 1:
+            address_book = select_address_book("add a new contact")
+            add_contact(address_book)
+        elif choice == 2:
+            address_book = select_address_book("search for a contact")
+            search_specific_contact(address_book)
+        elif choice == 3:
+            address_book = select_address_book("show all contacts")
+            show_all_contacts(address_book)
+        elif choice == 4:
+            save_address_book()
+        elif choice == 5:
+            load_address_book()
+        elif choice == 6:
+            address_book = select_address_book("delete a contact")
+            delete_contact(address_book)
+        elif choice == 7:
+            address_book = select_address_book("edit a contact's status")
+            edit_status(address_book)
+        elif choice == 8:
+            address_book = select_address_book("edit a profile description")
+            edit_profile_description(address_book)
+        elif choice == 9:
+            address_book = select_address_book("search contacts by status")
+            search_contacts_by_status(address_book)
+        elif choice == 10:
+            address_book = select_address_book("search contacts by relationship")
+            search_contacts_by_relationship(address_book)
+        elif choice == 11:
+            address_book = select_address_book("search contacts by letter")
+            search_contacts_by_letter(address_book)
+        elif choice == 12:
+            address_book = select_address_book("pick a random contact")
+            choose_random_contact(address_book)
+        elif choice == 13:
+            print("Closing the program...")
+            break
+            exit()
+        elif choice not in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]:
+            print("\nInvalid choice. Try again.")
+    except ValueError:
+        print("\nPlease enter a number, not text.")
